@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Fertilizer</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2>Available Fertilizers</h2>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Dealer</th>
+</tr>
+
+{% for f in fertilizers %}
+
+<tr>
+<td>{{ f.name }}</td>
+<td>{{ f.fertilizer_type }}</td>
+<td>{{ f.quantity }}</td>
+<td>{{ f.price }}</td>
+<td>{{ f.dealer_name }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<h3>Book Fertilizer</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn btn-success">Submit Booking</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
